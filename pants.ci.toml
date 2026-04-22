@@ -1,0 +1,8 @@
+# CI-specific Pants overrides.
+# Merge with: PANTS_CONFIG_FILES="+['pants.ci.toml']" pants ...
+
+[GLOBAL]
+# Reduce concurrency on CI runners if needed:
+# process_execution_local_parallelism = 4
+
+colors = true

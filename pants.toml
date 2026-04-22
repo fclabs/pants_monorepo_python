@@ -1,0 +1,45 @@
+[GLOBAL]
+pants_version = "2.24.0"
+backend_packages = [
+  "pants.backend.python",
+  "pants.backend.experimental.python.lint.ruff.check",
+  "pants.backend.experimental.python.lint.ruff.format",
+  "pants.backend.python.typecheck.mypy",
+  "pants.backend.docker",
+]
+
+[anonymous-telemetry]
+enabled = false
+
+[source]
+root_patterns = [
+  "/services/*/src",
+  "/modules/*/src",
+  "/services/*",
+  "/modules/*",
+]
+
+[python]
+enable_resolves = true
+interpreter_constraints = [">=3.11,<3.13"]
+
+[python.resolves]
+python-default = "3rdparty/python/default.lock"
+
+[python-infer]
+unowned_dependency_behavior = "error"
+
+[ruff]
+config_discovery = true
+
+[mypy]
+config_discovery = true
+
+[test]
+output="failed"
+
+[pytest]
+args = ["-vv"]
+
+[docker]
+default_context_root = ""

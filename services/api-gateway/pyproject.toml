@@ -1,0 +1,29 @@
+[project]
+name = "api-gateway"
+version = "0.1.0"
+description = "HTTP API service (FastAPI)."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "httpx>=0.27,<1",
+  "sqlalchemy>=2.0,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9",
+  "pytest-asyncio>=0.24,<1",
+  "httpx>=0.27,<1",
+]
+
+[project.scripts]
+api-gateway = "api_gateway.main:run"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0,<9",
+  "pytest-asyncio>=0.24,<1",
+  "ruff>=0.9,<1",
+  "mypy>=1.14,<2",
+]

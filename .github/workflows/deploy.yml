@@ -1,0 +1,51 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [api-gateway, worker]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pants
+        run: |
+          curl -fsSL https://static.pantsbuild.org/setup/get-pants.sh | bash
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Pants
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pants
+            .pants.d
+          key: pants-${{ runner.os }}-${{ hashFiles('pants.toml', '3rdparty/python/*.lock') }}
+          restore-keys: |
+            pants-${{ runner.os }}-
+
+      - name: Build image
+        run: pants package services/${{ matrix.service }}:${{ matrix.service }}-image
+
+      - name: Tag and push
+        run: |
+          IMAGE_TAG="${{ github.sha }}"
+          echo "Built services/${{ matrix.service }} with tag ${IMAGE_TAG}"
+          # docker tag myorg/${{ matrix.service }}:latest myorg/${{ matrix.service }}:${IMAGE_TAG}
+          # docker push myorg/${{ matrix.service }}:${IMAGE_TAG}

@@ -1,0 +1,29 @@
+# Pants — workspace metadata, LMDB store, process cache
+.pants.d/
+
+# Pants — packaged outputs (PEX, wheels, etc.)
+dist/
+
+# Python
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+*$py.class
+
+# Local environments (uv / editors)
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Terraform (optional — if infra/ uses Terraform)
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# OS
+.DS_Store
+.claude/settings.local.json

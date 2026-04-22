@@ -1,0 +1,15 @@
+# Third-party requirements for the python-default resolve.
+# This is the single source of truth for Pants dependency inference.
+# Services/modules also declare deps in their pyproject.toml for uv/Docker.
+
+# Shared modules
+httpx>=0.27,<1
+sqlalchemy>=2.0,<3
+
+# api-gateway
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+
+# Testing
+pytest>=8.0,<9
+pytest-asyncio>=0.24,<1
